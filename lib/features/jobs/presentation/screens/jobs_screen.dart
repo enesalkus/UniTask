@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/job_provider.dart';
-import '../../domain/models/job_model.dart';
 
 class JobsScreen extends ConsumerWidget {
   const JobsScreen({super.key});
@@ -18,7 +17,7 @@ class JobsScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.person),
             onPressed: () => context.push('/profile'),
-          )
+          ),
         ],
       ),
       body: jobsState.when(
@@ -36,7 +35,10 @@ class JobsScreen extends ConsumerWidget {
                 return Card(
                   margin: const EdgeInsets.only(bottom: 16),
                   child: ListTile(
-                    title: Text(job.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                    title: Text(
+                      job.title,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                     subtitle: Text(
                       'Reward: \$${job.reward.toStringAsFixed(2)} | Status: ${job.status.name}',
                     ),

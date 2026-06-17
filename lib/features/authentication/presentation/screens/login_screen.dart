@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -23,24 +24,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _launchOAuth() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     final email = _emailController.text.trim();
     final parts = email.split('@');
     final domain = parts.length > 1 ? parts[1] : '';
-    
+
     final idpUrl = universityIdpUrls[domain];
     if (idpUrl == null) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Unrecognized university domain. Please use a supported university email.')),
+          const SnackBar(
+            content: Text(
+              'Unrecognized university domain. Please use a supported university email.',
+            ),
+          ),
         );
       }
       return;
     }
 
-    final mockCode = 'mock_auth_code_${email}_${DateTime.now().millisecondsSinceEpoch}';
+    final mockCode =
+        'mock_auth_code_${email}_${DateTime.now().millisecondsSinceEpoch}';
     final mockCallbackUri = Uri.parse('unitask://auth-callback?code=$mockCode');
-    
+
     // Attempt to launch the deep link to simulate OAuth redirect back to the app
     try {
       if (await canLaunchUrl(mockCallbackUri)) {
@@ -94,7 +100,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   key: _formKey,
                   child: TextFormField(
                     controller: _emailController,
-                    decoration: const InputDecoration(labelText: 'University Email'),
+                    decoration: const InputDecoration(
+                      labelText: 'University Email',
+                    ),
                     validator: (v) => v!.isEmpty ? 'Required' : null,
                   ),
                 ),
@@ -107,36 +115,60 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   onPressed: authState.isLoading ? null : _launchOAuth,
                   icon: authState.isLoading
-                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
                       : const Icon(Icons.school),
-                  label: const Text('Login with University Account', style: TextStyle(fontSize: 16)),
+                  label: const Text(
+                    'Login with University Account',
+                    style: TextStyle(fontSize: 16),
+                  ),
                 ),
-                const SizedBox(height: 48),
+                const SizedBox(height: 16),
+                TextButton(
+                  onPressed: () => context.go('/register'),
+                  child: const Text('Don\'t have an account? Register'),
+                ),
+                const SizedBox(height: 24),
                 const Row(
                   children: [
                     Expanded(child: Divider()),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Text('Demo Accounts', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                      child: Text(
+                        'Demo Accounts',
+                        style: TextStyle(color: Colors.grey, fontSize: 12),
+                      ),
                     ),
                     Expanded(child: Divider()),
                   ],
                 ),
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
-                  onPressed: authState.isLoading ? null : () => _quickLogin('admin'),
+                  onPressed: authState.isLoading
+                      ? null
+                      : () => _quickLogin('admin'),
                   icon: const Icon(Icons.admin_panel_settings, size: 18),
                   label: const Text('Login as System Admin'),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
-                  onPressed: authState.isLoading ? null : () => _quickLogin('requester'),
+                  onPressed: authState.isLoading
+                      ? null
+                      : () => _quickLogin('requester'),
                   icon: const Icon(Icons.business, size: 18),
                   label: const Text('Login as Job Requester'),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
-                  onPressed: authState.isLoading ? null : () => _quickLogin('provider'),
+                  onPressed: authState.isLoading
+                      ? null
+                      : () => _quickLogin('provider'),
                   icon: const Icon(Icons.work, size: 18),
                   label: const Text('Login as Job Provider'),
                 ),

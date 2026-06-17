@@ -20,13 +20,15 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
 
   void _submitReport() {
     if (_selectedCategory == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please select a category')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please select a category')));
       return;
     }
-    
+
     final db = ref.read(mockDatabaseProvider);
     final user = ref.read(authProvider).value;
-    
+
     final report = {
       'id': const Uuid().v4(),
       'reporterId': user?.id,
@@ -35,10 +37,12 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       'description': _descController.text,
       'createdAt': DateTime.now(),
     };
-    
+
     db.reports[report['id'] as String] = report;
-    
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Report submitted. Admin will review.')));
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Report submitted. Admin will review.')),
+    );
     context.pop();
   }
 
@@ -55,9 +59,11 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 DropdownButtonFormField<String>(
-                  value: _selectedCategory,
+                  initialValue: _selectedCategory,
                   hint: const Text('Select Category'),
-                  items: _categories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                  items: _categories
+                      .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                      .toList(),
                   onChanged: (v) => setState(() => _selectedCategory = v),
                 ),
                 const SizedBox(height: 16),

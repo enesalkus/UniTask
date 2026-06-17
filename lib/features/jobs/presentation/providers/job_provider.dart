@@ -33,21 +33,40 @@ class JobsNotifier extends AsyncNotifier<List<JobModel>> {
     }
   }
 
-  Future<void> createJob(String title, String description, double reward, String requesterId) async {
+  Future<void> createJob(
+    String title,
+    String description,
+    double reward,
+    String requesterId,
+  ) async {
     final repository = ref.read(jobRepositoryProvider);
     await repository.createJob(title, description, reward, requesterId);
     await fetchJobs();
   }
 
-  Future<void> updateJobStatus(String jobId, JobStatus newStatus, {String? providerId}) async {
+  Future<void> updateJobStatus(
+    String jobId,
+    JobStatus newStatus, {
+    String? providerId,
+  }) async {
     final repository = ref.read(jobRepositoryProvider);
     await repository.updateJobStatus(jobId, newStatus, providerId: providerId);
     await fetchJobs();
   }
 
-  Future<void> completeJob(String jobId, int ratingForRequester, int ratingForProvider, String comment) async {
+  Future<void> completeJob(
+    String jobId,
+    int ratingForRequester,
+    int ratingForProvider,
+    String comment,
+  ) async {
     final repository = ref.read(jobRepositoryProvider);
-    await repository.completeJob(jobId, ratingForRequester, ratingForProvider, comment);
+    await repository.completeJob(
+      jobId,
+      ratingForRequester,
+      ratingForProvider,
+      comment,
+    );
     await fetchJobs();
   }
 }

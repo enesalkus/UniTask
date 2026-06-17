@@ -44,5 +44,14 @@ class UserModel extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, fullName, email, skills, trustScore, isVerified, walletBalance, isAdmin];
+  List<Object?> get props => [
+    id,
+    fullName,
+    email,
+    skills,
+    trustScore,
+    isVerified,
+    walletBalance,
+    isAdmin,
+  ];
 }

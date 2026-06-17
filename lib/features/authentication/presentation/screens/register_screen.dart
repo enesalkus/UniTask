@@ -19,16 +19,20 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     if (!_acceptedToS) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('You must accept the Terms of Service to register.')),
+        const SnackBar(
+          content: Text('You must accept the Terms of Service to register.'),
+        ),
       );
       return;
     }
 
     try {
-      await ref.read(authProvider.notifier).register(
+      await ref
+          .read(authProvider.notifier)
+          .register(
             _fullNameController.text,
             _emailController.text,
             _passwordController.text,
@@ -77,10 +81,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _emailController,
-                    decoration: const InputDecoration(labelText: 'University Email'),
+                    decoration: const InputDecoration(
+                      labelText: 'University Email',
+                    ),
                     validator: (v) {
                       if (v!.isEmpty) return 'Required';
-                      if (!v.endsWith('.edu.pl') && !v.endsWith('.merito.pl')) return 'Must be a university email';
+                      if (!v.endsWith('.edu.pl') && !v.endsWith('.merito.pl')) {
+                        return 'Must be a university email';
+                      }
                       return null;
                     },
                   ),
@@ -93,9 +101,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ),
                   const SizedBox(height: 16),
                   CheckboxListTile(
-                    title: const Text('I accept the Terms of Service and acknowledge tax exemption rules.'),
+                    title: const Text(
+                      'I accept the Terms of Service and acknowledge tax exemption rules.',
+                    ),
                     value: _acceptedToS,
-                    onChanged: (val) => setState(() => _acceptedToS = val ?? false),
+                    onChanged: (val) =>
+                        setState(() => _acceptedToS = val ?? false),
                     controlAffinity: ListTileControlAffinity.leading,
                     contentPadding: EdgeInsets.zero,
                   ),
@@ -103,7 +114,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ElevatedButton(
                     onPressed: authState.isLoading ? null : _register,
                     child: authState.isLoading
-                        ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
                         : const Text('Register'),
                   ),
                   const SizedBox(height: 16),

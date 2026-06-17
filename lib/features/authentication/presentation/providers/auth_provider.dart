@@ -41,11 +41,21 @@ class AuthNotifier extends AsyncNotifier<UserModel?> {
     }
   }
 
-  Future<void> register(String fullName, String email, String password, bool acceptedToS) async {
+  Future<void> register(
+    String fullName,
+    String email,
+    String password,
+    bool acceptedToS,
+  ) async {
     state = const AsyncValue.loading();
     try {
       final repository = ref.read(authRepositoryProvider);
-      final user = await repository.register(fullName, email, password, acceptedToS);
+      final user = await repository.register(
+        fullName,
+        email,
+        password,
+        acceptedToS,
+      );
       state = AsyncValue.data(user);
     } catch (e, st) {
       state = AsyncValue.error(e, st);

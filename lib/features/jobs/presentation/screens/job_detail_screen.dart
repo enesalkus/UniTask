@@ -19,17 +19,23 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
   Future<void> _applyForJob() async {
     final user = ref.read(authProvider).value;
     if (user == null) return;
-    
+
     setState(() => _isLoading = true);
     try {
-      await ref.read(jobsProvider.notifier).updateJobStatus(
-        widget.jobId, 
-        JobStatus.inProgress, 
-        providerId: user.id,
-      );
+      await ref
+          .read(jobsProvider.notifier)
+          .updateJobStatus(
+            widget.jobId,
+            JobStatus.inProgress,
+            providerId: user.id,
+          );
       if (mounted) context.pop();
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -52,48 +58,63 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
                 const Text('Rate Requester (1-5):'),
                 Slider(
                   value: ratingForRequester.toDouble(),
-                  min: 1, max: 5, divisions: 4,
+                  min: 1,
+                  max: 5,
+                  divisions: 4,
                   label: ratingForRequester.toString(),
-                  onChanged: (v) => setDialogState(() => ratingForRequester = v.toInt()),
+                  onChanged: (v) =>
+                      setDialogState(() => ratingForRequester = v.toInt()),
                 ),
                 const Text('Rate Provider (1-5):'),
                 Slider(
                   value: ratingForProvider.toDouble(),
-                  min: 1, max: 5, divisions: 4,
+                  min: 1,
+                  max: 5,
+                  divisions: 4,
                   label: ratingForProvider.toString(),
-                  onChanged: (v) => setDialogState(() => ratingForProvider = v.toInt()),
+                  onChanged: (v) =>
+                      setDialogState(() => ratingForProvider = v.toInt()),
                 ),
                 TextField(
                   decoration: const InputDecoration(labelText: 'Comment'),
                   onChanged: (v) => comment = v,
-                )
+                ),
               ],
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel'),
+              ),
               ElevatedButton(
                 onPressed: () {
                   Navigator.pop(ctx, true);
                 },
                 child: const Text('Submit'),
-              )
+              ),
             ],
           );
-        }
-      )
+        },
+      ),
     ).then((submitted) async {
       if (submitted == true) {
         setState(() => _isLoading = true);
         try {
-          await ref.read(jobsProvider.notifier).completeJob(
-            widget.jobId, 
-            ratingForRequester, 
-            ratingForProvider, 
-            comment,
-          );
+          await ref
+              .read(jobsProvider.notifier)
+              .completeJob(
+                widget.jobId,
+                ratingForRequester,
+                ratingForProvider,
+                comment,
+              );
           if (mounted) context.pop();
         } catch (e) {
-          if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+          if (mounted) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(e.toString())));
+          }
         } finally {
           if (mounted) setState(() => _isLoading = false);
         }
@@ -107,8 +128,10 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
     final jobsAsync = ref.watch(jobsProvider);
 
     return jobsAsync.when(
-      loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (e, st) => Scaffold(body: Center(child: Text('Error loading job details: $e'))),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (e, st) =>
+          Scaffold(body: Center(child: Text('Error loading job details: $e'))),
       data: (jobs) {
         final job = jobs.firstWhere(
           (j) => j.id == widget.jobId,
@@ -133,7 +156,7 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
               IconButton(
                 icon: const Icon(Icons.report, color: Colors.red),
                 onPressed: () => context.go('/jobs/${widget.jobId}/report'),
-              )
+              ),
             ],
           ),
           body: SingleChildScrollView(
@@ -147,34 +170,59 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text('Status: ${job.status.name.toUpperCase()}', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue)),
+                        Text(
+                          'Status: ${job.status.name.toUpperCase()}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue,
+                          ),
+                        ),
                         const SizedBox(height: 16),
-                        Text(job.description, style: const TextStyle(fontSize: 16)),
+                        Text(
+                          job.description,
+                          style: const TextStyle(fontSize: 16),
+                        ),
                         const SizedBox(height: 24),
-                        Text('Reward: \$${job.reward.toStringAsFixed(2)}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green)),
+                        Text(
+                          'Reward: \$${job.reward.toStringAsFixed(2)}',
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green,
+                          ),
+                        ),
                         const SizedBox(height: 32),
-                        
+
                         if (job.status == JobStatus.open && !isRequester)
                           ElevatedButton(
                             onPressed: _isLoading ? null : _applyForJob,
-                            child: _isLoading ? const CircularProgressIndicator() : const Text('Apply for Job'),
+                            child: _isLoading
+                                ? const CircularProgressIndicator()
+                                : const Text('Apply for Job'),
                           ),
-                          
-                        if (job.status == JobStatus.inProgress && (isRequester || isProvider))
+
+                        if (job.status == JobStatus.inProgress &&
+                            (isRequester || isProvider))
                           ElevatedButton(
-                            style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.green,
+                            ),
                             onPressed: _isLoading ? null : _completeJob,
-                            child: _isLoading ? const CircularProgressIndicator() : const Text('Mark as Completed'),
+                            child: _isLoading
+                                ? const CircularProgressIndicator()
+                                : const Text('Mark as Completed'),
                           ),
 
                         const SizedBox(height: 16),
                         ElevatedButton(
-                          style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.orange,
+                          ),
                           onPressed: () {
                             context.go('/jobs/${widget.jobId}/chat');
                           },
                           child: const Text('Message'),
-                        )
+                        ),
                       ],
                     ),
                   ),

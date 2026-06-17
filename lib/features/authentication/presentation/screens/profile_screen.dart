@@ -33,7 +33,10 @@ class ProfileScreen extends ConsumerWidget {
                 Text(
                   user.fullName,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Text(
                   user.email,
@@ -51,15 +54,24 @@ class ProfileScreen extends ConsumerWidget {
                           children: [
                             Column(
                               children: [
-                                const Text('Trust Score', style: TextStyle(color: Colors.grey)),
+                                const Text(
+                                  'Trust Score',
+                                  style: TextStyle(color: Colors.grey),
+                                ),
                                 const SizedBox(height: 8),
                                 Row(
                                   children: [
-                                    const Icon(Icons.star, color: Color(0xFFFF6D00)),
+                                    const Icon(
+                                      Icons.star,
+                                      color: Color(0xFFFF6D00),
+                                    ),
                                     const SizedBox(width: 4),
                                     Text(
                                       user.trustScore.toStringAsFixed(1),
-                                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                                      style: const TextStyle(
+                                        fontSize: 24,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -67,11 +79,18 @@ class ProfileScreen extends ConsumerWidget {
                             ),
                             Column(
                               children: [
-                                const Text('Wallet Balance', style: TextStyle(color: Colors.grey)),
+                                const Text(
+                                  'Wallet Balance',
+                                  style: TextStyle(color: Colors.grey),
+                                ),
                                 const SizedBox(height: 8),
                                 Text(
                                   '\$${user.walletBalance.toStringAsFixed(2)}',
-                                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.green),
+                                  style: const TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.green,
+                                  ),
                                 ),
                               ],
                             ),

@@ -35,9 +35,10 @@ class ChatNotifier extends Notifier<List<MessageModel>> {
   }
 }
 
-final chatProvider = NotifierProvider.family<ChatNotifier, List<MessageModel>, String>(
-  ChatNotifier.new,
-);
+final chatProvider =
+    NotifierProvider.family<ChatNotifier, List<MessageModel>, String>(
+      ChatNotifier.new,
+    );
 
 class ChatScreen extends ConsumerStatefulWidget {
   final String jobId;
@@ -56,10 +57,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final user = ref.read(authProvider).value;
     if (user == null) return;
 
-    ref.read(chatProvider(widget.jobId).notifier).sendMessage(
-          _textController.text.trim(),
-          user.id,
-        );
+    ref
+        .read(chatProvider(widget.jobId).notifier)
+        .sendMessage(_textController.text.trim(), user.id);
     _textController.clear();
   }
 
@@ -83,17 +83,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     final msg = messages[index];
                     final isMe = msg.senderId == currentUser?.id;
                     return Align(
-                      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: isMe
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 4),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: isMe ? const Color(0xFF0056D2) : Colors.grey[300],
+                          color: isMe
+                              ? const Color(0xFF0056D2)
+                              : Colors.grey[300],
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Text(
                           msg.text,
-                          style: TextStyle(color: isMe ? Colors.white : Colors.black87),
+                          style: TextStyle(
+                            color: isMe ? Colors.white : Colors.black87,
+                          ),
                         ),
                       ),
                     );
@@ -107,7 +113,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     Expanded(
                       child: TextField(
                         controller: _textController,
-                        decoration: const InputDecoration(hintText: 'Type a message...'),
+                        decoration: const InputDecoration(
+                          hintText: 'Type a message...',
+                        ),
                         onSubmitted: (_) => _sendMessage(),
                       ),
                     ),
@@ -118,7 +126,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),

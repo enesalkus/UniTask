@@ -13,7 +13,7 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<UserModel> login(String email, String password) async {
     await Future.delayed(const Duration(seconds: 1)); // Simulate network
-    
+
     try {
       final user = _db.users.values.cast<UserModel>().firstWhere(
         (user) => user.email == email,
@@ -27,12 +27,14 @@ class MockAuthRepository implements AuthRepository {
 
   @override
   Future<UserModel> loginWithOAuthCode(String code) async {
-    await Future.delayed(const Duration(seconds: 1)); // Simulate network / PKCE exchange
-    
+    await Future.delayed(
+      const Duration(seconds: 1),
+    ); // Simulate network / PKCE exchange
+
     // Simulate OAuth provider returning user info
     String email = 'student_${code.hashCode.abs() % 1000}@student.edu.pl';
     String fullName = 'OAuth Student';
-    
+
     if (code.startsWith('mock_auth_code_')) {
       final suffix = code.substring('mock_auth_code_'.length);
       final lastUnderscore = suffix.lastIndexOf('_');
@@ -43,12 +45,14 @@ class MockAuthRepository implements AuthRepository {
         }
       }
     }
-    
+
     // Restore shortcuts mapping for tests/demo
     if (code == 'mock_auth_code_admin') email = 'admin@put.edu.pl';
     if (code == 'mock_auth_code_requester') email = 'requester@st.amu.edu.pl';
-    if (code == 'mock_auth_code_provider') email = 'provider@student.put.poznan.pl';
-    
+    if (code == 'mock_auth_code_provider') {
+      email = 'provider@student.put.poznan.pl';
+    }
+
     try {
       final user = _db.users.values.cast<UserModel>().firstWhere(
         (user) => user.email == email,
@@ -73,16 +77,23 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<UserModel> register(String fullName, String email, String password, bool acceptedToS) async {
+  Future<UserModel> register(
+    String fullName,
+    String email,
+    String password,
+    bool acceptedToS,
+  ) async {
     await Future.delayed(const Duration(seconds: 1));
-    
+
     if (!acceptedToS) {
       throw Exception('You must accept the Terms of Service.');
     }
-    
+
     // .edu.pl or .merito.pl validation rule
     if (!email.endsWith('.edu.pl') && !email.endsWith('.merito.pl')) {
-      throw Exception('Only valid university emails (.edu.pl or .merito.pl) are allowed.');
+      throw Exception(
+        'Only valid university emails (.edu.pl or .merito.pl) are allowed.',
+      );
     }
 
     if (_db.users.values.cast<UserModel>().any((user) => user.email == email)) {
@@ -101,7 +112,7 @@ class MockAuthRepository implements AuthRepository {
 
     _db.users[newUser.id] = newUser;
     _currentUser = newUser;
-    
+
     return newUser;
   }
 

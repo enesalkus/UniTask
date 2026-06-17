@@ -20,23 +20,27 @@ class _JobCreateScreenState extends ConsumerState<JobCreateScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     final user = ref.read(authProvider).value;
     if (user == null) return;
 
     setState(() => _isLoading = true);
-    
+
     try {
-      await ref.read(jobsProvider.notifier).createJob(
-        _titleController.text,
-        _descController.text,
-        double.parse(_rewardController.text),
-        user.id,
-      );
+      await ref
+          .read(jobsProvider.notifier)
+          .createJob(
+            _titleController.text,
+            _descController.text,
+            double.parse(_rewardController.text),
+            user.id,
+          );
       if (mounted) context.go('/jobs');
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -59,7 +63,9 @@ class _JobCreateScreenState extends ConsumerState<JobCreateScreen> {
                 children: [
                   TextFormField(
                     controller: _titleController,
-                    decoration: const InputDecoration(labelText: 'Job Title (e.g. Move Boxes)'),
+                    decoration: const InputDecoration(
+                      labelText: 'Job Title (e.g. Move Boxes)',
+                    ),
                     validator: (v) => v!.isEmpty ? 'Required' : null,
                   ),
                   const SizedBox(height: 16),

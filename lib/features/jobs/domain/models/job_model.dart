@@ -46,5 +46,14 @@ class JobModel extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, title, description, reward, createdAt, status, requesterId, providerId];
+  List<Object?> get props => [
+    id,
+    title,
+    description,
+    reward,
+    createdAt,
+    status,
+    requesterId,
+    providerId,
+  ];
 }

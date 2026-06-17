@@ -7,11 +7,7 @@ import 'core/theme/app_theme.dart';
 import 'features/authentication/presentation/providers/auth_provider.dart';
 
 void main() {
-  runApp(
-    const ProviderScope(
-      child: UniTaskApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: UniTaskApp()));
 }
 
 class UniTaskApp extends ConsumerStatefulWidget {
@@ -33,7 +29,7 @@ class _UniTaskAppState extends ConsumerState<UniTaskApp> {
 
   Future<void> _initAppLinks() async {
     _appLinks = AppLinks();
-    
+
     try {
       final Uri? initialUri = await _appLinks.getInitialLink();
       if (initialUri != null) {
